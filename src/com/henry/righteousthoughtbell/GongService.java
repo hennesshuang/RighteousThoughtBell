@@ -262,8 +262,8 @@ public class GongService extends Service {
         if (Build.VERSION.SDK_INT >= 26 && nm != null
                 && nm.getNotificationChannel(CHANNEL_ID) == null) {
             NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID, Lang.t("钟声播放", "Gong playback"), NotificationManager.IMPORTANCE_LOW);
-            channel.setDescription(Lang.t("正念钟声响铃时显示，可停止播放", "Shown while the gong plays; tap to stop"));
+                    CHANNEL_ID, Lang.t("钟声播放", "Bell playback"), NotificationManager.IMPORTANCE_LOW);
+            channel.setDescription(Lang.t("正念钟声响铃时显示，可停止播放", "Shown while the bell plays; tap to stop"));
             channel.setShowBadge(false);
             nm.createNotificationChannel(channel);
         }
@@ -285,8 +285,8 @@ public class GongService extends Service {
             builder = new Notification.Builder(this);
         }
         String text = label.length() > 0
-                ? label + Lang.t(" · 钟声播放中", " · Gong playing")
-                : Lang.t("钟声播放中", "Gong playing");
+                ? label + Lang.t(" · 钟声播放中", " · Bell playing")
+                : Lang.t("钟声播放中", "Bell playing");
         Notification notification = builder
                 .setContentTitle(Lang.t("正念钟声", "Righteous Thought Bell"))
                 .setContentText(text)

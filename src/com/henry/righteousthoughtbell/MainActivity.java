@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
     private static final int COLOR_RED = 0xFFE53935;
     private static final int COLOR_PICKER_BG = 0xFFEEF0FF;
 
-    private static final String[] TAB_NAMES = {Lang.t("全球", "Global"), Lang.t("自定义", "Custom"), Lang.t("钟声", "Gong"), Lang.t("更多", "More")};
+    private static final String[] TAB_NAMES = {Lang.t("全球", "Global"), Lang.t("自定义", "Custom"), Lang.t("钟声", "Bell"), Lang.t("更多", "More")};
 
     private FrameLayout contentFrame;
     private LinearLayout tabBar;
@@ -544,7 +544,7 @@ public class MainActivity extends Activity {
 
     private View buildBellPage() {
         LinearLayout page = pageColumn();
-        page.addView(header(Lang.t("钟声", "Gong"), null));
+        page.addView(header(Lang.t("钟声", "Bell"), null));
 
         LinearLayout card = card();
         card.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -638,7 +638,7 @@ public class MainActivity extends Activity {
         page.addView(card, cardParams());
 
         LinearLayout nextCard = card();
-        TextView nextTitle = text(Lang.t("下一次钟声", "Next gong"), 14, COLOR_SECONDARY);
+        TextView nextTitle = text(Lang.t("下一次钟声", "Next bell"), 14, COLOR_SECONDARY);
         nextCard.addView(nextTitle);
         nextEventView = text("", 16, COLOR_TEXT);
         LinearLayout.LayoutParams nextLp = wrapParams();
@@ -649,7 +649,7 @@ public class MainActivity extends Activity {
         // 统一音量
         LinearLayout volumeCard = card();
         LinearLayout volumeRow = row();
-        volumeRow.addView(text(Lang.t("钟声音量", "Gong volume"), 16, COLOR_TEXT), weightParams());
+        volumeRow.addView(text(Lang.t("钟声音量", "Bell volume"), 16, COLOR_TEXT), weightParams());
         final TextView volumeValue = text(
                 Store.volumePercent(this) + "%", 15, COLOR_SECONDARY);
         volumeRow.addView(volumeValue);
@@ -793,7 +793,7 @@ public class MainActivity extends Activity {
                 || alarmManager == null
                 || alarmManager.canScheduleExactAlarms();
         exactTexts.addView(text(exactGranted
-                        ? Lang.t("已允许，钟声能准时响", "Allowed; the gong can ring on time")
+                        ? Lang.t("已允许，钟声能准时响", "Allowed; the bell can ring on time")
                         : Lang.t("未允许，点这里允许，不然可能不准时", "Not allowed; tap to allow, or timing may slip"),
                 14, COLOR_SECONDARY));
         exactRow.addView(exactTexts, weightParams());
@@ -909,10 +909,10 @@ public class MainActivity extends Activity {
         TextView about = text(
                 Lang.t("正念钟声 v1.0\n", "Righteous Thought Bell v1.0\n")
                         + Lang.t("全球四次按北京时间（时间可改），自动换算本地时间；", "The four global times follow Beijing time (editable) and convert to local time automatically; ")
-                        + Lang.t("自定义按本地时间。到点播放 15 分钟钟声，", "Custom times use local time. The gong plays at the set time. ")
+                        + Lang.t("自定义按本地时间。到点播放 15 分钟钟声，", "Custom times use local time. The bell plays at the set time. ")
                         + Lang.t("开始前可提前提醒。\n", "An advance reminder is available.\n")
                         + Lang.t("开机自启可开关，电池建议设为无限制。\n", "Boot autostart can be toggled; battery unrestricted is recommended.\n")
-                        + Lang.t("钟声音量在钟声页统一调整，静音模式下也会响。", "Unified gong volume is on the Gong page. It rings even in silent mode."),
+                        + Lang.t("钟声音量在钟声页统一调整，静音模式下也会响。", "Unified bell volume is on the Bell page. It rings even in silent mode."),
                 14, COLOR_SECONDARY);
         LinearLayout.LayoutParams aboutLp = wrapParams();
         aboutLp.topMargin = dp(6);
@@ -1462,7 +1462,7 @@ public class MainActivity extends Activity {
             barLp.topMargin = dp(8);
             card.addView(bar, barLp);
             TextView note = text(
-                    Lang.t("音量设置同时控制“发正念钟声”与“提醒声音”。", "Volume controls both the gong and the reminder sound.")
+                    Lang.t("音量设置同时控制“发正念钟声”与“提醒声音”。", "Volume controls both the bell and the reminder sound.")
                             + Lang.t("此音量设置仅适用于当前发正念时段，", "This volume applies only to the current session.")
                             + Lang.t("并不影响其他时段。", " It does not affect other sessions."),
                     13, COLOR_SECONDARY);
@@ -1766,7 +1766,7 @@ public class MainActivity extends Activity {
         TextView titleView = text(title, 25, COLOR_TEXT);
         titleView.setTypeface(Typeface.DEFAULT_BOLD);
         header.addView(titleView, weightParams());
-        if (Lang.t("钟声", "Gong").equals(title)) {
+        if (Lang.t("钟声", "Bell").equals(title)) {
             // 钟声 page already has the pink lotus; no white lotus here.
             if (rightButton != null) {
                 header.addView(rightButton);
@@ -1933,7 +1933,7 @@ public class MainActivity extends Activity {
             boolean playing = GongService.isPlaying();
             playButtonView.setText(playing ? "■" : "▶");
             if (playStatusView != null) {
-                playStatusView.setText(playing ? Lang.t("播放中，点按停止", "Playing; tap to stop") : Lang.t("播放钟声", "Play gong"));
+                playStatusView.setText(playing ? Lang.t("播放中，点按停止", "Playing; tap to stop") : Lang.t("播放钟声", "Play bell"));
             }
         }
         if (playProgressBar != null) {
@@ -1952,7 +1952,7 @@ public class MainActivity extends Activity {
             Schedule.Event next = BellScheduler.nextEvent(
                     this, System.currentTimeMillis(), false);
             if (next == null || next.actions.isEmpty()) {
-                nextEventView.setText(Lang.t("没有开启的钟声\n", "No gong is turned on\n")
+                nextEventView.setText(Lang.t("没有开启的钟声\n", "No bell is turned on\n")
                         + Lang.t("在全球或自定义页打开至少一个", "Turn on at least one on the Global or Custom page"));
             } else {
                 Schedule.Action action = next.actions.get(0);
