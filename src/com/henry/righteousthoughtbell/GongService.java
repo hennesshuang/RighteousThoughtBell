@@ -145,6 +145,7 @@ public class GongService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        Lang.init(this);
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
             // Stop requested from the notification or the 钟声 tab.
             // If we were started as a foreground service we still owe

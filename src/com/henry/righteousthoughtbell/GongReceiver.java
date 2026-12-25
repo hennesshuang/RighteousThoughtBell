@@ -36,6 +36,7 @@ public class GongReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        Lang.init(context);
         BellScheduler.scheduleNextAfter(
                 context, System.currentTimeMillis() + 2000L);
 

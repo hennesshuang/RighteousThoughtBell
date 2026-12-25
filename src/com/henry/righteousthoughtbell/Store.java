@@ -119,6 +119,15 @@ public final class Store {
         prefs(context).edit().putBoolean(KEY_USE_24H, use24h).apply();
     }
 
+    /** 0 follow system, 1 Chinese, 2 English. */
+    public static int languageMode(Context context) {
+        return prefs(context).getInt("language_mode", 0);
+    }
+
+    public static void setLanguageMode(Context context, int mode) {
+        prefs(context).edit().putInt("language_mode", mode).apply();
+    }
+
     // ---- boot autostart + volume ----------------------------------------
 
     /** Restore the schedule automatically after reboot (default on). */

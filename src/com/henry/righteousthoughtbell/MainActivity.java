@@ -71,7 +71,11 @@ public class MainActivity extends Activity {
     private static final int COLOR_RED = 0xFFE53935;
     private static final int COLOR_PICKER_BG = 0xFFEEF0FF;
 
-    private static final String[] TAB_NAMES = {Lang.t("全球", "Global"), Lang.t("自定义", "Custom"), Lang.t("钟声", "Bell"), Lang.t("更多", "More")};
+    private static String[] tabNames() {
+        return new String[]{Lang.t("全球", "Global"),
+                Lang.t("自定义", "Custom"), Lang.t("钟声", "Bell"),
+                Lang.t("更多", "More")};
+    }
 
     private FrameLayout contentFrame;
     private LinearLayout tabBar;
@@ -104,6 +108,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Lang.init(this);
         try {
             initUi();
         } catch (Throwable t) {
@@ -261,7 +266,7 @@ public class MainActivity extends Activity {
             case android.view.MotionEvent.ACTION_UP:
                 if (swipeIntercepted) {
                     float dx = event.getX() - swipeDownX;
-                    if (dx < -dp(60) && currentTab < TAB_NAMES.length - 1) {
+                    if (dx < -dp(60) && currentTab < tabNames().length - 1) {
                         showTab(currentTab + 1);
                     } else if (dx > dp(60) && currentTab > 0) {
                         showTab(currentTab - 1);
@@ -333,7 +338,7 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(dp(8), dp(4), dp(8), dp(5));
-        for (int i = 0; i < TAB_NAMES.length; i++) {
+        for (int i = 0; i < tabNames().length; i++) {
             final int index = i;
             LinearLayout tab = new LinearLayout(this);
             tab.setOrientation(LinearLayout.VERTICAL);
@@ -352,7 +357,7 @@ public class MainActivity extends Activity {
 
             TextView label = new TextView(this);
             label.setTag("label");
-            label.setText(TAB_NAMES[i]);
+            label.setText(tabNames()[i]);
             label.setTextSize(11);
             label.setGravity(Gravity.CENTER);
             tab.addView(label);
@@ -724,6 +729,33 @@ public class MainActivity extends Activity {
     private View buildMorePage() {
         LinearLayout page = pageColumn();
         page.addView(header(Lang.t("更多", "More"), null));
+
+        // 语言
+        LinearLayout langCard = card();
+        langCard.addView(text(Lang.t("语言", "Language"), 16, COLOR_TEXT));
+        final String[] langNames = {
+                Lang.t("跟随系统", "Follow system"), "中文", "English"};
+        final int langMode = Store.languageMode(this);
+        for (int i = 0; i < langNames.length; i++) {
+            final int mode = i;
+            LinearLayout langRow = row();
+            langRow.setPadding(0, dp(8), 0, dp(8));
+            langRow.addView(text(langNames[i], 15, COLOR_TEXT),
+                    weightParams());
+            langRow.addView(text(mode == langMode ? "✓" : "",
+                    16, COLOR_BLUE));
+            langRow.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (mode != Store.languageMode(MainActivity.this)) {
+                        Store.setLanguageMode(MainActivity.this, mode);
+                        recreate();
+                    }
+                }
+            });
+            langCard.addView(langRow);
+        }
+        page.addView(langCard, cardParams());
 
         // 通知权限 (manual request only, never on launch)
         LinearLayout notifyCard = card();
