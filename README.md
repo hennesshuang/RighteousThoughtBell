@@ -18,7 +18,7 @@
 
 ## 下载
 
-到本仓库的 Releases 里下载 `正念钟声_v1.0.apk` 安装。
+到本仓库的 Releases 里下载 `RighteousThoughtBell_v1.0.apk` 安装。
 
 ## 自己编译
 
